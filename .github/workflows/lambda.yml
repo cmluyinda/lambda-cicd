@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - 'lambda/**'
+      - '.github/workflows/**'
 
 jobs:
   deploy-lambda:
