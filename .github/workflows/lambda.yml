@@ -7,7 +7,6 @@ on:
       - main
     paths:
       - 'lambda/**'
-      - '.github/workflows/**'
 
 jobs:
   deploy-lambda:
@@ -24,17 +23,10 @@ jobs:
         with:
           python-version: '3.12'
 
-             # Check whether GitHub provides the secret
-      - name: Check AWS secret availability
-        env:
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      - name: Install dependencies
         run: |
-          if [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
-            echo "AWS secret access key is available."
-          else
-            echo "AWS secret access key is missing."
-            exit 1
-          fi   
+          python -m pip install --upgrade pip
+          pip install -r lambda/requirements.txt -t lambda/      
 
       # Configure AWS credentials
       - name: Configure AWS credentials
