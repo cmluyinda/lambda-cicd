@@ -23,6 +23,18 @@ jobs:
         with:
           python-version: '3.12'
 
+             # Check whether GitHub provides the secret
+      - name: Check AWS secret availability
+        env:
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -n "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "AWS secret access key is available."
+          else
+            echo "AWS secret access key is missing."
+            exit 1
+          fi   
+
       # Configure AWS credentials
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
