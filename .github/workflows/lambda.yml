@@ -1,0 +1,42 @@
+
+name: Deploy AWS workflow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lambda/**'
+
+jobs:
+  deploy-lambda:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Set up Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Configure AWS credentials
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-north-1
+
+      # Package and deploy Lambda
+      - name: Deploy Lambda
+        run: |
+          cd lambda
+          zip -r ../lambda.zip .
+          cd ..
+          aws lambda update-function-code \
+            --function-name my-test-cicd-lambda \
+            --zip-file fileb://lambda.zip
